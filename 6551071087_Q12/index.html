@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <title>Passport & Credit Card - Hiện textbox bằng jQuery</title>
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <style>
+    body{font-family:Arial, sans-serif;padding:20px}
+    .group{margin-bottom:14px}
+    .inline{display:inline-block;margin-right:12px}
+    .hidden{display:none;margin-top:8px}
+    input[type="text"]{padding:6px;width:320px;box-sizing:border-box}
+  </style>
+</head>
+<body>
+  <h3>Thông tin tùy chọn</h3>
+
+  <div class="group" id="passportGroup">
+    <div>Passport?</div>
+    <label class="inline"><input type="radio" name="passport" value="yes"> Yes</label>
+    <label class="inline"><input type="radio" name="passport" value="no" checked> No</label>
+    <div id="passportBox" class="hidden">
+      <input type="text" id="passportInput" placeholder="Nhập số/chi tiết passport">
+    </div>
+  </div>
+
+  <div class="group" id="creditGroup">
+    <div>Credit Card?</div>
+    <label class="inline"><input type="radio" name="credit" value="yes"> Yes</label>
+    <label class="inline"><input type="radio" name="credit" value="no" checked> No</label>
+    <div id="creditBox" class="hidden">
+      <input type="text" id="creditInput" placeholder="Nhập số/thông tin thẻ">
+    </div>
+  </div>
+
+  <script>
+    $(function(){
+      $("input[name='passport']").change(function(){
+        if($("input[name='passport']:checked").val() === "yes"){
+          $("#passportBox").show();
+          $("#passportInput").focus();
+        } else {
+          $("#passportBox").hide();
+          $("#passportInput").val("");
+        }
+      });
+
+      $("input[name='credit']").change(function(){
+        if($("input[name='credit']:checked").val() === "yes"){
+          $("#creditBox").show();
+          $("#creditInput").focus();
+        } else {
+          $("#creditBox").hide();
+          $("#creditInput").val("");
+        }
+      });
+    });
+  </script>
+</body>
+</html>

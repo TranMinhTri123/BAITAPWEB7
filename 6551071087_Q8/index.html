@@ -1,0 +1,63 @@
+
+<!doctype html>
+<html lang="vi">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Máy tính </title>
+	<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+	<style>
+		body{font-family:Arial,Helvetica,sans-serif;padding:20px}
+		.calc{display:flex;align-items:center;gap:6px}
+		input[type="text"]{width:60px;padding:6px;border:1px solid #999;border-radius:3px;text-align:center}
+		.ops{display:flex;gap:6px}
+		.op{background:#ccc;border:1px solid #999;padding:6px 10px;border-radius:3px;cursor:pointer;user-select:none}
+		.op.selected{background:#666;color:#fff}
+		.equals{margin-left:8px;padding:6px 10px}
+	</style>
+</head>
+<body>
+	<h3> Máy tính nhỏ </h3>
+	<div class="calc">
+		<input id="a" type="text" value="12">
+		<div class="ops">
+			<div class="op" data-op="+">+</div>
+			<div class="op" data-op="-">-</div>
+			<div class="op" data-op="*">x</div>
+			<div class="op" data-op="/">/</div>
+			<div class="op" data-op="^">^</div>
+		</div>
+		<input id="b" type="text" value="14">
+		<button id="equals" class="equals">=</button>
+		<input id="res" type="text" readonly value="-2">
+	</div>
+
+	<script>
+		$(function(){
+			function calc(){
+				var a=parseFloat($('#a').val())
+				var b=parseFloat($('#b').val())
+				var op=$('.op.selected').data('op')
+				if(!op || isNaN(a) || isNaN(b)){ $('#res').val('') ; return }
+				var r
+				switch(op){
+					case '+': r=a+b; break
+					case '-': r=a-b; break
+					case '*': r=a*b; break
+					case '/': r=(b===0? 'Inf' : a/b); break
+					case '^': r=Math.pow(a,b); break
+					default: r=''
+				}
+				$('#res').val(r)
+			}
+
+			$('.op').on('click',function(){
+				$('.op').removeClass('selected')
+				$(this).addClass('selected')
+			})
+
+			$('#equals').on('click',calc)
+		})
+	</script>
+</body>
+</html>

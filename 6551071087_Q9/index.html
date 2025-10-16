@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Form Validation Exercise</title>
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<style>
+  body { margin: 30px; font-family: Arial; }
+  label { display: inline-block; width: 180px; margin-bottom: 8px; }
+  input[type="text"], input[type="email"] { width: 200px; }
+  .error { color: red; font-size: 13px; margin-left: 5px; }
+</style>
+</head>
+<body>
+
+<h2>Personal Information</h2>
+<form id="infoForm">
+  <label>Enter name*:</label>
+  <input type="text" id="name"><br>
+
+  <label>Gender*:</label>
+  <input type="radio" name="gender" value="male">Male
+  <input type="radio" name="gender" value="female">Female<br>
+
+  <label>Enter email address*:</label>
+  <input type="text" id="email"><br>
+
+  <label>Enter birthday (MM/DD/YYYY)*:</label>
+  <input type="text" id="birthday"><br>
+
+  <label>Enter street address:</label>
+  <input type="text" id="address"><br>
+
+  <label>Enter 5-digit ZIP code*:</label>
+  <input type="text" id="zip"><br><br>
+
+  <button type="button" id="finishBtn">Finish</button>
+  <button type="button" id="clearBtn">Clear</button>
+</form>
+
+<script>
+$(document).ready(function() {
+  $("#clearBtn").click(function() {
+    $("#infoForm")[0].reset();
+    $(".error").remove();
+  });
+
+  $("#finishBtn").click(function() {
+    $(".error").remove();
+    let valid = true;
+    const name = $("#name").val().trim();
+    const gender = $("input[name='gender']:checked").val();
+    const email = $("#email").val().trim();
+    const birthday = $("#birthday").val().trim();
+    const zip = $("#zip").val().trim();
+
+    if (name === "") { $("#name").after("<span class='error'> Không được để trống</span>"); valid = false; }
+    if (!gender) { $("input[name='gender']").last().after("<span class='error'> Chọn giới tính</span>"); valid = false; }
+    if (email === "") {
+      $("#email").after("<span class='error'> Không được để trống</span>");
+      valid = false;
+    } else {
+      const emailRegex = /^[^@.\s]+(\.[^@.\s]+)*@[^@.\s]+\.[^@.\s]+$/;
+      if (!emailRegex.test(email)) {
+        $("#email").after("<span class='error'> Email không hợp lệ</span>");
+        valid = false;
+      }
+    }
+
+    if (birthday === "") {
+      $("#birthday").after("<span class='error'> Không được để trống</span>");
+      valid = false;
+    } else {
+      const dateParts = birthday.split("/");
+      if (dateParts.length === 3) {
+        const month = parseInt(dateParts[0]);
+        const day = parseInt(dateParts[1]);
+        const year = parseInt(dateParts[2]);
+        const nowYear = new Date().getFullYear();
+        if (month < 1 || month > 12 || year > nowYear) {
+          $("#birthday").after("<span class='error'> Ngày tháng không hợp lệ</span>");
+          valid = false;
+        }
+      } else {
+        $("#birthday").after("<span class='error'> Định dạng mm/dd/yyyy</span>");
+        valid = false;
+      }
+    }

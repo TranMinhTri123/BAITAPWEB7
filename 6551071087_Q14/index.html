@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <title>Chuyển đổi theme nền sáng/tối bằng jQuery</title>
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      padding: 50px;
+      transition: background-color 0.4s, color 0.4s;
+    }
+    .dark {
+      background-color: #121212;
+      color: #f5f5f5;
+    }
+    .light {
+      background-color: #ffffff;
+      color: #000000;
+    }
+    #toggleBtn {
+      cursor: pointer;
+      padding: 10px 20px;
+      font-size: 16px;
+      border: none;
+      border-radius: 8px;
+      background-color: #4CAF50;
+      color: white;
+    }
+  </style>
+</head>
+<body class="light">
+  <h1>Chuyển đổi giao diện bằng jQuery</h1>
+  <button id="toggleBtn">Off</button>
+
+  <script>
+    $(function(){
+      $("#toggleBtn").click(function(){
+        if($(this).text() === "Off"){
+          $("body").removeClass("dark").addClass("light");
+          $(this).text("On");
+          $(this).css("background-color", "#2196F3");
+        } else {
+          $("body").removeClass("light").addClass("dark");
+          $(this).text("Off");
+          $(this).css("background-color", "#4CAF50");
+        }
+      });
+    });
+  </script>
+</body>
+</html>

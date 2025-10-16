@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <title>Tabs với CSS và jQuery</title>
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <style>
+    body{font-family: Arial, sans-serif;padding:30px;background:#f4f6f8}
+    .tab-wrapper{width:680px;margin:0 auto;background:#e6f7d6;border-radius:6px;padding-top:8px;box-shadow:0 2px 6px rgba(0,0,0,0.06)}
+    .tabs{display:flex;gap:8px;padding:0 14px 0 14px}
+    .tab{
+      padding:8px 18px;border-radius:8px 8px 0 0;
+      background:transparent;color:#1d6bb3;font-weight:700;cursor:pointer;
+      border:2px solid transparent;border-bottom:0;
+    }
+    .tab.active{
+      background:#2f98d6;color:#fff;
+      box-shadow:0 2px 0 rgba(0,0,0,0.06);
+    }
+    .tab-panels{background:#fff;border:1px solid #d7d7d7;padding:18px;margin-top:-2px;border-radius:0 6px 6px 6px;min-height:120px}
+    .panel{display:none}
+    .panel.active{display:block}
+    .panel p{margin:0;color:#333}
+  </style>
+</head>
+<body>
+  <div class="tab-wrapper">
+    <div class="tabs">
+      <div class="tab active" data-target="#panel1">THÔNG TIN CHÍNH</div>
+      <div class="tab" data-target="#panel2">HÌNH ẢNH</div>
+      <div class="tab" data-target="#panel3">SEO</div>
+    </div>
+
+    <div class="tab-panels">
+      <div id="panel1" class="panel active">
+        <p>Tab thông tin chính: nội dung mô tả, chi tiết sản phẩm hoặc bài viết.</p>
+      </div>
+      <div id="panel2" class="panel">
+        <p>Tab hình ảnh: chèn gallery, hình minh họa hoặc slide tại đây.</p>
+      </div>
+      <div id="panel3" class="panel">
+        <p>Tab SEO: mô tả meta, từ khóa, thẻ tiêu đề và thông tin tối ưu hóa.</p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    $(function(){
+      $(".tab").on("click", function(){
+        var $t = $(this);
+        if($t.hasClass("active")) return;
+        $(".tab").removeClass("active");
+        $t.addClass("active");
+        var target = $t.data("target");
+        $(".panel").fadeOut(150).removeClass("active");
+        $(target).fadeIn(200).addClass("active");
+      });
+    });
+  </script>
+</body>
+</html>
